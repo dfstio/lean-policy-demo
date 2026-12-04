@@ -1,0 +1,18 @@
+{
+  "name": "frozen",
+  "description": "Incident mode: only pause and resume. Resume needs weight 2 from human admins and synced passkeys do not count, so with the demo signers only bob qualifies: quorum never resumes, role-limits lets bob resume alone.",
+  "maxAgeSecs": 300,
+  "maxFutureSecs": 60,
+  "allowSyncedPasskeys": false,
+  "signers": [
+    { "id": "alice", "roles": ["treasurer"], "weight": 1 },
+    { "id": "bob", "roles": ["treasurer", "admin"], "weight": 1 },
+    { "id": "carol", "roles": ["treasurer", "operator"], "weight": 1 },
+    { "id": "dave", "roles": ["admin"], "weight": 1 }
+  ],
+  "assets": [],
+  "commands": [
+    { "kind": "pause", "role": "operator", "threshold": 1, "humanOnly": false },
+    { "kind": "resume", "role": "admin", "threshold": 2, "humanOnly": true }
+  ]
+}

@@ -1,0 +1,4 @@
+# Creating a thread can fail; thread::Builder returns that error instead of panicking.
+disallowed-methods = [
+    { path = "std::thread::spawn", reason = "panics if the thread cannot be created; use thread::Builder" },
+]

@@ -1,0 +1,56 @@
+{
+  "name": "faulty",
+  "description": "Test fixture for tests/fixtures/templates/faulty.lean.",
+  "maxAgeSecs": 3600,
+  "maxFutureSecs": 60,
+  "allowSyncedPasskeys": true,
+  "signers": [
+    {
+      "id": "alice",
+      "roles": [
+        "treasurer"
+      ],
+      "weight": 1
+    }
+  ],
+  "assets": [
+    {
+      "symbol": "TOKEN-A",
+      "maxAmount": 1000,
+      "escalateAbove": 1000,
+      "escalatedThreshold": 1
+    }
+  ],
+  "commands": [
+    {
+      "kind": "transfer",
+      "role": "treasurer",
+      "threshold": 1,
+      "humanOnly": false
+    },
+    {
+      "kind": "hang",
+      "role": "treasurer",
+      "threshold": 1,
+      "humanOnly": false
+    },
+    {
+      "kind": "panic",
+      "role": "treasurer",
+      "threshold": 1,
+      "humanOnly": false
+    },
+    {
+      "kind": "noisy",
+      "role": "treasurer",
+      "threshold": 1,
+      "humanOnly": false
+    },
+    {
+      "kind": "exit",
+      "role": "treasurer",
+      "threshold": 1,
+      "humanOnly": false
+    }
+  ]
+}

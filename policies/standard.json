@@ -1,0 +1,14 @@
+{
+  "name": "standard",
+  "description": "The default: 0.5% slippage, up to 2 BTC, evidence from both venues gathered within 30 s.",
+  "slippageBps": 50,
+  "minPrice": "10000",
+  "maxPrice": "500000",
+  "minAmount": "0.0001",
+  "maxAmount": "2",
+  "maxPriceAgeSecs": 30,
+  "maxSourceDivergenceBps": 50,
+  "maxClockSkewSecs": 120,
+  "maxIntentWindowSecs": 900,
+  "venues": ["binance", "bybit"]
+}

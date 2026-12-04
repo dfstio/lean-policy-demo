@@ -1,0 +1,14 @@
+{
+  "name": "tight",
+  "description": "Small trades close to market: 0.1% slippage, evidence gathered within 15 s, both venues within 0.2% of each other.",
+  "slippageBps": 10,
+  "minPrice": "20000",
+  "maxPrice": "200000",
+  "minAmount": "0.001",
+  "maxAmount": "0.1",
+  "maxPriceAgeSecs": 15,
+  "maxSourceDivergenceBps": 20,
+  "maxClockSkewSecs": 60,
+  "maxIntentWindowSecs": 300,
+  "venues": ["binance", "bybit"]
+}

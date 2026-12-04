@@ -1,0 +1,14 @@
+{
+  "name": "retail",
+  "description": "Small retail trades priced from one venue: 1% slippage, at most 0.05 BTC, Binance only.",
+  "slippageBps": 100,
+  "minPrice": "10000",
+  "maxPrice": "500000",
+  "minAmount": "0.00001",
+  "maxAmount": "0.05",
+  "maxPriceAgeSecs": 30,
+  "maxSourceDivergenceBps": 50,
+  "maxClockSkewSecs": 120,
+  "maxIntentWindowSecs": 900,
+  "venues": ["binance"]
+}

@@ -1,0 +1,113 @@
+{
+  "issuedAt": 1767225600,
+  "templates": ["role-limits", "quorum"],
+  "configs": ["open", "small-team", "treasury-2of3", "frozen", "humans-only"],
+  "verifier": [
+    {"id": "V1", "request": "requests/transfer-100.json", "signers": ["alice"], "edit": {"from": "\"amount\":100", "to": "\"amount\":1000"}, "note": "amount edited from 100 to 1000 after signing", "expected": "bad_signature"},
+    {"id": "V2", "request": "requests/transfer-100.json", "signers": ["bob"], "edit": {"from": "\"amount\":100", "to": "\"amount\":1000"}, "note": "amount edited from 100 to 1000 after signing", "expected": "challenge_mismatch"},
+    {"id": "V3", "request": "requests/transfer-100.json", "signers": ["mallory"], "note": "signed with a key that is not in keys/registry.json", "expected": "unknown_signer"},
+    {"id": "V4", "request": "requests/transfer-100.json", "signers": ["alice", "alice"], "note": "the same signer twice", "expected": "duplicate_signer"},
+    {"id": "V5", "request": "requests/transfer-100.json", "signers": ["alice"], "edit": {"from": "\"amount\":100", "to": "\"amount\":100.0"}, "note": "amount edited to 100.0 after signing", "expected": "payload_not_integer"},
+    {"id": "V6", "request": "requests/transfer-100.json", "signers": ["alice", "bob", "dave"], "note": "a valid envelope", "expected": "verified"}
+  ],
+  "decisions": [
+    {
+      "id": "R1", "request": "requests/transfer-100.json", "signers": ["alice"], "checkAfterSecs": 60,
+      "expected": {
+        "role-limits": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "command_not_allowed", "humans-only": "human_required"},
+        "quorum": {"open": "allow", "small-team": "allow", "treasury-2of3": "quorum_not_met", "frozen": "command_not_allowed", "humans-only": "quorum_not_met"}
+      }
+    },
+    {
+      "id": "R2", "request": "requests/transfer-100.json", "signers": ["bob"], "checkAfterSecs": 60,
+      "expected": {
+        "role-limits": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "command_not_allowed", "humans-only": "allow"},
+        "quorum": {"open": "allow", "small-team": "allow", "treasury-2of3": "quorum_not_met", "frozen": "command_not_allowed", "humans-only": "allow"}
+      }
+    },
+    {
+      "id": "R3", "request": "requests/transfer-100.json", "signers": ["bob:nouv"], "checkAfterSecs": 60,
+      "expected": {
+        "role-limits": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "command_not_allowed", "humans-only": "human_required"},
+        "quorum": {"open": "allow", "small-team": "allow", "treasury-2of3": "quorum_not_met", "frozen": "command_not_allowed", "humans-only": "quorum_not_met"}
+      }
+    },
+    {
+      "id": "R4", "request": "requests/transfer-4000.json", "signers": ["alice", "bob"], "checkAfterSecs": 60,
+      "expected": {
+        "role-limits": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "command_not_allowed", "humans-only": "allow"},
+        "quorum": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "command_not_allowed", "humans-only": "quorum_not_met"}
+      }
+    },
+    {
+      "id": "R5", "request": "requests/transfer-9000.json", "signers": ["bob"], "checkAfterSecs": 60,
+      "expected": {
+        "role-limits": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "command_not_allowed", "humans-only": "over_limit"},
+        "quorum": {"open": "quorum_not_met", "small-team": "allow", "treasury-2of3": "quorum_not_met", "frozen": "command_not_allowed", "humans-only": "over_limit"}
+      }
+    },
+    {
+      "id": "R6", "request": "requests/transfer-9000.json", "signers": ["alice", "bob", "carol"], "checkAfterSecs": 60,
+      "expected": {
+        "role-limits": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "command_not_allowed", "humans-only": "over_limit"},
+        "quorum": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "command_not_allowed", "humans-only": "over_limit"}
+      }
+    },
+    {
+      "id": "R7", "request": "requests/transfer-50000.json", "signers": ["alice", "bob", "carol"], "checkAfterSecs": 60,
+      "expected": {
+        "role-limits": {"open": "allow", "small-team": "over_limit", "treasury-2of3": "over_limit", "frozen": "command_not_allowed", "humans-only": "over_limit"},
+        "quorum": {"open": "allow", "small-team": "over_limit", "treasury-2of3": "over_limit", "frozen": "command_not_allowed", "humans-only": "over_limit"}
+      }
+    },
+    {
+      "id": "R8", "request": "requests/transfer-100-token-b.json", "signers": ["alice", "bob"], "checkAfterSecs": 60,
+      "expected": {
+        "role-limits": {"open": "unknown_asset", "small-team": "unknown_asset", "treasury-2of3": "unknown_asset", "frozen": "command_not_allowed", "humans-only": "unknown_asset"},
+        "quorum": {"open": "unknown_asset", "small-team": "unknown_asset", "treasury-2of3": "unknown_asset", "frozen": "command_not_allowed", "humans-only": "unknown_asset"}
+      }
+    },
+    {
+      "id": "R9", "request": "requests/pause.json", "signers": ["carol"], "checkAfterSecs": 60,
+      "expected": {
+        "role-limits": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "allow", "humans-only": "human_required"},
+        "quorum": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "allow", "humans-only": "quorum_not_met"}
+      }
+    },
+    {
+      "id": "R10", "request": "requests/pause.json", "signers": ["alice"], "checkAfterSecs": 60,
+      "expected": {
+        "role-limits": {"open": "allow", "small-team": "missing_role", "treasury-2of3": "missing_role", "frozen": "missing_role", "humans-only": "missing_role"},
+        "quorum": {"open": "allow", "small-team": "quorum_not_met", "treasury-2of3": "quorum_not_met", "frozen": "quorum_not_met", "humans-only": "quorum_not_met"}
+      }
+    },
+    {
+      "id": "R11", "request": "requests/resume.json", "signers": ["dave"], "checkAfterSecs": 60,
+      "expected": {
+        "role-limits": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "synced_passkey", "humans-only": "synced_passkey"},
+        "quorum": {"open": "allow", "small-team": "quorum_not_met", "treasury-2of3": "quorum_not_met", "frozen": "quorum_not_met", "humans-only": "quorum_not_met"}
+      }
+    },
+    {
+      "id": "R12", "request": "requests/resume.json", "signers": ["bob", "dave"], "checkAfterSecs": 60,
+      "expected": {
+        "role-limits": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "allow", "humans-only": "allow"},
+        "quorum": {"open": "allow", "small-team": "allow", "treasury-2of3": "allow", "frozen": "quorum_not_met", "humans-only": "allow"}
+      }
+    },
+    {
+      "id": "R13", "request": "requests/transfer-100.json", "signers": ["bob"], "checkAfterSecs": 7200,
+      "expected": {
+        "role-limits": {"open": "stale", "small-team": "stale", "treasury-2of3": "stale", "frozen": "stale", "humans-only": "stale"},
+        "quorum": {"open": "stale", "small-team": "stale", "treasury-2of3": "stale", "frozen": "stale", "humans-only": "stale"}
+      }
+    },
+    {
+      "id": "R14", "request": "requests/transfer-100.json", "signers": ["bob"], "checkAfterSecs": -3600,
+      "expected": {
+        "role-limits": {"open": "from_future", "small-team": "from_future", "treasury-2of3": "from_future", "frozen": "from_future", "humans-only": "from_future"},
+        "quorum": {"open": "from_future", "small-team": "from_future", "treasury-2of3": "from_future", "frozen": "from_future", "humans-only": "from_future"}
+      }
+    }
+  ]
+}

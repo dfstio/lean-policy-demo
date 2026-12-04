@@ -1,0 +1,21 @@
+{
+  "name": "humans-only",
+  "description": "Every command needs a passkey with user verification and synced passkeys are refused. Above 1,000 a transfer needs two such treasurers; with the demo signers only bob qualifies.",
+  "maxAgeSecs": 120,
+  "maxFutureSecs": 30,
+  "allowSyncedPasskeys": false,
+  "signers": [
+    { "id": "alice", "roles": ["treasurer"], "weight": 1 },
+    { "id": "bob", "roles": ["treasurer", "admin"], "weight": 1 },
+    { "id": "carol", "roles": ["operator"], "weight": 1 },
+    { "id": "dave", "roles": ["admin"], "weight": 1 }
+  ],
+  "assets": [
+    { "symbol": "TOKEN-A", "maxAmount": 5000, "escalateAbove": 1000, "escalatedThreshold": 2 }
+  ],
+  "commands": [
+    { "kind": "transfer", "role": "treasurer", "threshold": 1, "humanOnly": true },
+    { "kind": "pause", "role": "operator", "threshold": 1, "humanOnly": true },
+    { "kind": "resume", "role": "admin", "threshold": 1, "humanOnly": true }
+  ]
+}

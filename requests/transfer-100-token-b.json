@@ -1,0 +1,3 @@
+{
+  "command": { "kind": "transfer", "asset": "TOKEN-B", "amount": 100 }
+}

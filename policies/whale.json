@@ -1,0 +1,14 @@
+{
+  "name": "whale",
+  "description": "Block trades from 1 to 100 BTC: 0.25% slippage, evidence gathered within 20 s, venues within 0.3%.",
+  "slippageBps": 25,
+  "minPrice": "10000",
+  "maxPrice": "500000",
+  "minAmount": "1",
+  "maxAmount": "100",
+  "maxPriceAgeSecs": 20,
+  "maxSourceDivergenceBps": 30,
+  "maxClockSkewSecs": 60,
+  "maxIntentWindowSecs": 600,
+  "venues": ["binance", "bybit"]
+}

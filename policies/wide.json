@@ -1,0 +1,14 @@
+{
+  "name": "wide",
+  "description": "Loose limits for volatile markets: 2% slippage, up to 10 BTC, evidence gathered within 60 s.",
+  "slippageBps": 200,
+  "minPrice": "1000",
+  "maxPrice": "1000000",
+  "minAmount": "0.0001",
+  "maxAmount": "10",
+  "maxPriceAgeSecs": 60,
+  "maxSourceDivergenceBps": 100,
+  "maxClockSkewSecs": 300,
+  "maxIntentWindowSecs": 3600,
+  "venues": ["binance", "bybit"]
+}

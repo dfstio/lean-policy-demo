@@ -1,0 +1,19 @@
+[package]
+name = "price-oracle"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+publish = false
+description = "Fetches BTC prices with their TLS chains, a Sui checkpoint and an RFC 3161 timestamp as one witness"
+
+[dependencies]
+base64 = "0.22.1"
+crypto-witness = { path = "../crypto-witness" }
+getrandom = "0.2"
+hex = "0.4.3"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.10.9"
+webpki-roots = "1.0"

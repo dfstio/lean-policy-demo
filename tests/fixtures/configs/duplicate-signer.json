@@ -1,0 +1,73 @@
+{
+  "name": "duplicate-signer",
+  "description": "Test fixture: alice is listed twice.",
+  "maxAgeSecs": 600,
+  "maxFutureSecs": 60,
+  "allowSyncedPasskeys": true,
+  "signers": [
+    {
+      "id": "alice",
+      "roles": [
+        "treasurer"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "bob",
+      "roles": [
+        "treasurer",
+        "admin"
+      ],
+      "weight": 2
+    },
+    {
+      "id": "carol",
+      "roles": [
+        "operator"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "dave",
+      "roles": [
+        "admin"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "alice",
+      "roles": [
+        "admin"
+      ],
+      "weight": 5
+    }
+  ],
+  "assets": [
+    {
+      "symbol": "TOKEN-A",
+      "maxAmount": 10000,
+      "escalateAbove": 2500,
+      "escalatedThreshold": 2
+    }
+  ],
+  "commands": [
+    {
+      "kind": "transfer",
+      "role": "treasurer",
+      "threshold": 1,
+      "humanOnly": false
+    },
+    {
+      "kind": "pause",
+      "role": "operator",
+      "threshold": 1,
+      "humanOnly": false
+    },
+    {
+      "kind": "resume",
+      "role": "admin",
+      "threshold": 2,
+      "humanOnly": true
+    }
+  ]
+}

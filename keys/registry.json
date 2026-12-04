@@ -1,0 +1,28 @@
+{
+  "rpId": "policy-demo.example",
+  "origin": "https://policy-demo.example",
+  "signers": [
+    {
+      "id": "alice",
+      "scheme": "ed25519",
+      "publicKey": "f4a7f448d063a9f7c320140f8145dd0c90740a2b6e5346a594edcb52b90765d1"
+    },
+    {
+      "id": "bob",
+      "scheme": "passkey",
+      "publicKey": "3059301306072a8648ce3d020106082a8648ce3d0301070342000421af6ffeec05b8422f2f8716959f07ff488debf647c2d940c7a5c1c3e316674640c5b76a20ade773c15663d3bf888e0404e9afdb40ec80a4d4c7d95e206318a8",
+      "backupEligible": false
+    },
+    {
+      "id": "carol",
+      "scheme": "ed25519",
+      "publicKey": "1a4c467ec8f4453a1135b5ebc40cb7fe3cf180f985fc3867adcc689dad232320"
+    },
+    {
+      "id": "dave",
+      "scheme": "passkey",
+      "publicKey": "3059301306072a8648ce3d020106082a8648ce3d030107034200040e3d4ee488f58f238f23d4b5333b3416681216ab70054d0f6b61c7f640850c4c1e65e36709b1c40f5287b7119b50047a9acdedfc0086b27bd597589b5e406f10",
+      "backupEligible": true
+    }
+  ]
+}
